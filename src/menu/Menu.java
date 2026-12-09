@@ -10,6 +10,7 @@ import laboratorium2.zadanie7.Exercise7;
 import laboratorium2.zadanie8.Exercise8;
 import laboratorium2.zadanie9.Exercise9;
 import laboratorium3.Exercise135;
+import laboratorium4.MenuLab4;
 
 import javax.swing.*;
 import java.util.Scanner;
@@ -26,9 +27,14 @@ public class Menu {
 
         MenuItem lab3 = new MenuItem("Laboratorium 3");
 
+        MenuItem lab4 = new MenuItem("Laboratorium 4");
+
         mainMenu.addSubItem(lab2);
         mainMenu.addSubItem(new MenuItem("Laboratorium 3", () ->
                 SwingUtilities.invokeLater(() -> new Exercise135().setVisible(true))
+        ));
+        mainMenu.addSubItem(new MenuItem("Laboratorium 4", () ->
+                SwingUtilities.invokeLater(() -> new MenuLab4().setVisible(true))
         ));
 
         mainMenu.runOption(scanner);
