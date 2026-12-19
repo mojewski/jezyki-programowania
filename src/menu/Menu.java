@@ -25,9 +25,8 @@ public class Menu {
         MenuItem lab2 = new MenuItem("Laboratorium 2");
         addLab2(lab2, scanner);
 
-        MenuItem lab3 = new MenuItem("Laboratorium 3");
-
-        MenuItem lab4 = new MenuItem("Laboratorium 4");
+        MenuItem lab5 = new MenuItem("Laboratorium 5");
+        addLab5(lab5, scanner);
 
         mainMenu.addSubItem(lab2);
         mainMenu.addSubItem(new MenuItem("Laboratorium 3", () ->
@@ -36,6 +35,7 @@ public class Menu {
         mainMenu.addSubItem(new MenuItem("Laboratorium 4", () ->
                 SwingUtilities.invokeLater(() -> new MenuLab4().setVisible(true))
         ));
+        mainMenu.addSubItem(lab5);
 
         mainMenu.runOption(scanner);
     }
@@ -51,5 +51,11 @@ public class Menu {
         lab2.addSubItem(new MenuItem("Zadanie 7", Exercise7::showExercise7));
         lab2.addSubItem(new MenuItem("Zadanie 8", Exercise8::showExercise8));
         lab2.addSubItem(new MenuItem("Zadanie 9", Exercise9::showExercise9));
+    }
+
+    private void addLab5(MenuItem lab5, Scanner scanner) {
+        lab5.addSubItem(new MenuItem("Zadanie 1", () -> new laboratorium5.Exercise1().setVisible(true)));
+        lab5.addSubItem(new MenuItem("Zadanie 2", () -> new laboratorium5.Exercise2().setVisible(true)));
+
     }
 }
